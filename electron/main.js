@@ -32,5 +32,6 @@ function createWindow() {
 }
 
 app.commandLine.appendSwitch('ignore-gpu-blocklist');
+app.commandLine.appendSwitch('force_high_performance_gpu'); // 双显卡笔记本优先用独显
 app.whenReady().then(createWindow);
 app.on('window-all-closed', () => app.quit());

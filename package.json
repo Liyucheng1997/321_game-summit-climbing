@@ -1,20 +1,24 @@
 {
   "name": "summit-climb",
   "productName": "巅峰攀登 Summit",
-  "version": "1.0.0",
-  "description": "程序生成的 3D 登山、攀岩与露营冒险游戏",
+  "version": "2.0.0",
+  "description": "一座山，一条路线：写实登山、逐肢攀岩与高山露营的 3D 冒险",
   "main": "electron/main.js",
   "scripts": {
-    "serve": "python3 -m http.server 8765",
-    "start": "electron .",
-    "start:windowed": "electron . --windowed",
-    "dist": "electron-builder --win --x64",
-    "dist:linux": "electron-builder --linux --x64",
-    "dist:mac": "electron-builder --mac"
+    "build": "node tools/build.mjs",
+    "watch": "node tools/build.mjs --watch",
+    "serve": "python -m http.server 8765 --bind 127.0.0.1",
+    "start": "npm run build && electron .",
+    "start:windowed": "npm run build && electron . --windowed",
+    "dist": "npm run build && electron-builder --win --x64",
+    "dist:linux": "npm run build && electron-builder --linux --x64",
+    "dist:mac": "npm run build && electron-builder --mac"
   },
   "devDependencies": {
     "electron": "^31.0.0",
-    "electron-builder": "^24.13.3"
+    "electron-builder": "^24.13.3",
+    "esbuild": "^0.25.12",
+    "three": "^0.188.0"
   },
   "optionalDependencies": {
     "steamworks.js": "^0.4.0"
@@ -22,10 +26,24 @@
   "build": {
     "appId": "com.summitclimb.game",
     "productName": "Summit",
-    "files": ["index.html", "css/**", "js/**", "electron/**", "steam_appid.txt"],
-    "directories": { "output": "dist" },
-    "win": { "target": "dir" },
-    "linux": { "target": "dir" },
-    "mac": { "target": "dir" }
+    "files": [
+      "index.html",
+      "css/**",
+      "build/summit.js",
+      "electron/**",
+      "steam_appid.txt"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "dir"
+    },
+    "linux": {
+      "target": "dir"
+    },
+    "mac": {
+      "target": "dir"
+    }
   }
 }
