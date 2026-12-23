@@ -12,6 +12,8 @@
 
 ## 运行
 
+在线试玩：https://liyucheng1997.github.io/summit-climb/ （目前仍是旧版，重新部署后才会更新）
+
 直接双击 `index.html`，或者：
 
 ```bash
